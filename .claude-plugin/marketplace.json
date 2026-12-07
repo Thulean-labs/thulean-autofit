@@ -1,0 +1,17 @@
+{
+  "name": "thulean",
+  "owner": {
+    "name": "Thulean Labs",
+    "email": "tom@thulean.ai"
+  },
+  "metadata": {
+    "description": "Autonomous tabular ML skills and MCP plugins powered by Thulean (EU-hosted Tabular Foundation Model)"
+  },
+  "plugins": [
+    {
+      "name": "thulean-autofit",
+      "source": "./plugins/thulean-autofit",
+      "description": "Autonomous locked-CV feature engineering, OOF ensembling, and HTML reporting on top of Thulean API"
+    }
+  ]
+}

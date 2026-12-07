@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "thulean": {
+      "command": "uvx",
+      "args": ["--from", "thulean>=0.4.1", "thulean-mcp"],
+      "env": {
+        "THULEAN_API_KEY": "${THULEAN_API_KEY}"
+      }
+    }
+  }
+}

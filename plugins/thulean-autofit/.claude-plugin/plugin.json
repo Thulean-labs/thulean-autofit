@@ -1,0 +1,14 @@
+{
+  "name": "thulean-autofit",
+  "version": "0.1.0",
+  "description": "Autonomous tabular ML agent skill, locked-CV experiment loop, OOF ensembling, and HTML reporting powered by Thulean",
+  "author": {
+    "name": "Thulean Labs",
+    "email": "tom@thulean.ai",
+    "url": "https://thulean.ai"
+  },
+  "homepage": "https://thulean.ai",
+  "repository": "https://github.com/Thulean-labs/thulean-autofit",
+  "license": "MIT",
+  "keywords": ["tabular", "automl", "thulean", "machine-learning", "mcp"]
+}

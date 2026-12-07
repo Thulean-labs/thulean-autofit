@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "thulean-autofit"
+version = "0.1.0"
+description = "Autonomous tabular ML agent skill, locked-CV experiment loop, OOF ensembling, and HTML reporting powered by Thulean"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Thulean Labs", email = "tom@thulean.ai" }]
+keywords = ["tabular", "automl", "foundation-model", "mcp", "claude-code", "agent-skill", "thulean"]
+dependencies = [
+    "thulean>=0.4.1",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pyarrow>=15.0",
+    "scikit-learn>=1.4",
+    "scipy>=1.12",
+]
+
+[project.scripts]
+thulean-autofit = "thulean_autofit.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.8",
+]
+
+[project.urls]
+Homepage = "https://thulean.ai"
+Documentation = "https://api.thulean.ai/docs"
+Repository = "https://github.com/Thulean-labs/thulean-autofit"
+Issues = "https://github.com/Thulean-labs/thulean-autofit/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/thulean_autofit"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
