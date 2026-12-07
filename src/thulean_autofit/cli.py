@@ -52,16 +52,19 @@ def cmd_doctor(args: argparse.Namespace) -> int:
 
 
 def main(argv: list[str] | None = None) -> None:
+    common = argparse.ArgumentParser(add_help=False)
+    common.add_argument("--json", action="store_true", help="Emit JSON output")
+
     parser = argparse.ArgumentParser(
         prog="thulean-autofit",
         description="Autonomous tabular ML experiment loop & OOF ensembling powered by Thulean",
+        parents=[common],
     )
-    parser.add_argument("--json", action="store_true", help="Emit JSON output")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("doctor", help="Check THULEAN_API_KEY and remaining daily quotas (free)")
+    sub.add_parser("doctor", parents=[common], help="Check THULEAN_API_KEY and remaining daily quotas (free)")
 
-    p_init = sub.add_parser("init", help="Audit dataset, lock CV folds, and run Thulean baseline")
+    p_init = sub.add_parser("init", parents=[common], help="Audit dataset, lock CV folds, and run Thulean baseline")
     p_init.add_argument("dataset", help="Path to CSV/TSV/Parquet training file")
     p_init.add_argument("--target", required=True, help="Target column name")
     p_init.add_argument("--task", default="auto", choices=["auto", "classification", "regression"])
@@ -77,7 +80,7 @@ def main(argv: list[str] | None = None) -> None:
     p_init.add_argument("--sessions-root", default="autofit_runs")
     p_init.add_argument("--skip-baseline", action="store_true")
 
-    p_run = sub.add_parser("run", help="Run one leak-free CV experiment on locked folds")
+    p_run = sub.add_parser("run", parents=[common], help="Run one leak-free CV experiment on locked folds")
     p_run.add_argument("--session", required=True, help="Session directory path")
     p_run.add_argument("--name", required=True, help="Unique experiment ID (e.g. exp_001_cast_cats)")
     p_run.add_argument("--script", default=None, help="Path to pipeline.py defining transform_fold or build_pipeline")
@@ -85,23 +88,23 @@ def main(argv: list[str] | None = None) -> None:
     p_run.add_argument("--preset", default="balanced", choices=["fast", "balanced", "best"])
     p_run.add_argument("--members", type=int, default=None, help="Optional explicit member count (1-32)")
 
-    p_lb = sub.add_parser("leaderboard", help="Show ranked session leaderboard")
+    p_lb = sub.add_parser("leaderboard", parents=[common], help="Show ranked session leaderboard")
     p_lb.add_argument("--session", required=True)
 
-    p_ens = sub.add_parser("ensemble", help="Fit OOF Caruana ensemble + post-processing")
+    p_ens = sub.add_parser("ensemble", parents=[common], help="Fit OOF Caruana ensemble + post-processing")
     p_ens.add_argument("--session", required=True)
     p_ens.add_argument("--postprocess", default="auto", choices=["auto", "none", "temperature", "threshold"])
     p_ens.add_argument("--max-models", type=int, default=8)
     p_ens.add_argument("--include", action="append", default=None)
     p_ens.add_argument("--exclude", action="append", default=None)
 
-    p_pred = sub.add_parser("predict", help="Refit winning ensemble on 100% train and predict new rows")
+    p_pred = sub.add_parser("predict", parents=[common], help="Refit winning ensemble on 100% train and predict new rows")
     p_pred.add_argument("--session", required=True)
     p_pred.add_argument("--data", required=True, help="Path to new CSV/Parquet file")
     p_pred.add_argument("--output", default=None, help="Output CSV/Parquet file path")
     p_pred.add_argument("--preset", default=None, choices=["fast", "balanced", "best"])
 
-    p_rep = sub.add_parser("report", help="Regenerate autofit-report.html and report_facts.json")
+    p_rep = sub.add_parser("report", parents=[common], help="Regenerate autofit-report.html and report_facts.json")
     p_rep.add_argument("--session", required=True)
 
     args = parser.parse_args(argv)
